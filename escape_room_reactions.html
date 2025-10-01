@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Laboratory Lockdown Escape Room</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #111;
+      color: #f1f1f1;
+      text-align: center;
+      padding: 20px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: #222;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.8);
+    }
+    h1, h2 {
+      color: #ffd700;
+    }
+    .question {
+      margin: 20px 0;
+    }
+    button {
+      background: #444;
+      color: #fff;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      margin: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #666;
+    }
+    .hidden {
+      display: none;
+    }
+    .success {
+      color: #00ff00;
+      font-weight: bold;
+    }
+    .error {
+      color: #ff4444;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>The Laboratory Lockdown</h1>
+    <p>You are trapped in Dr. Catalyst’s secret lab! Solve the chemical reaction puzzles to escape.</p>
+
+    <div id="game">
+      <!-- Puzzle 1 -->
+      <div id="q1" class="question">
+        <h2>Puzzle 1: Gas Production</h2>
+        <p>HCl reacts with NaHCO₃. What gas is produced?</p>
+        <button onclick="checkAnswer(1,'B')">A) Oxygen</button>
+        <button onclick="checkAnswer(1,'B')">B) Carbon Dioxide</button>
+        <button onclick="checkAnswer(1,'X')">C) Hydrogen</button>
+        <button onclick="checkAnswer(1,'X')">D) Nitrogen</button>
+        <p id="feedback1"></p>
+      </div>
+
+      <!-- Puzzle 2 -->
+      <div id="q2" class="question hidden">
+        <h2>Puzzle 2: Production of Light</h2>
+        <p>A vial glows in the dark when a reagent is added. What reaction is this?</p>
+        <button onclick="checkAnswer(2,'X')">A) Endothermic</button>
+        <button onclick="checkAnswer(2,'X')">B) Combustion</button>
+        <button onclick="checkAnswer(2,'X')">C) Photochemical</button>
+        <button onclick="checkAnswer(2,'B')">D) Chemiluminescence</button>
+        <p id="feedback2"></p>
+      </div>
+
+      <!-- Puzzle 3 -->
+      <div id="q3" class="question hidden">
+        <h2>Puzzle 3: Change in Temperature</h2>
+        <p>When NaOH dissolves in water, the beaker gets hot. What type of reaction is it?</p>
+        <button onclick="checkAnswer(3,'B')">A) Endothermic</button>
+        <button onclick="checkAnswer(3,'B')">B) Exothermic</button>
+        <p id="feedback3"></p>
+      </div>
+
+      <!-- Puzzle 4 -->
+      <div id="q4" class="question hidden">
+        <h2>Puzzle 4: Precipitate Formation</h2>
+        <p>AgNO₃ reacts with NaCl. What is the solid formed?</p>
+        <button onclick="checkAnswer(4,'A')">A) AgCl</button>
+        <button onclick="checkAnswer(4,'X')">B) NaNO₃</button>
+        <button onclick="checkAnswer(4,'X')">C) NaCl</button>
+        <button onclick="checkAnswer(4,'X')">D) H₂O</button>
+        <p id="feedback4"></p>
+      </div>
+
+      <!-- Puzzle 5 -->
+      <div id="q5" class="question hidden">
+        <h2>Puzzle 5: Color Change</h2>
+        <p>Dichromate turns from orange to green with ethanol. What type of reaction is this?</p>
+        <button onclick="checkAnswer(5,'A')">A) Oxidation-reduction</button>
+        <button onclick="checkAnswer(5,'X')">B) Neutralization</button>
+        <button onclick="checkAnswer(5,'X')">C) Precipitation</button>
+        <button onclick="checkAnswer(5,'X')">D) Dissolution</button>
+        <p id="feedback5"></p>
+      </div>
+
+      <!-- Final Code -->
+      <div id="final" class="hidden">
+        <h2>Final Lock</h2>
+        <p>Enter the 5-digit escape code:</p>
+        <input type="text" id="codeInput" maxlength="5">
+        <button onclick="checkCode()">Unlock</button>
+        <p id="finalFeedback"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let code = "47295";
+    let progress = 0;
+
+    function checkAnswer(q, correct) {
+      let feedback = document.getElementById("feedback" + q);
+      if (correct === 'X') {
+        feedback.innerHTML = "<span class='error'>Wrong answer! Try again.</span>";
+      } else {
+        feedback.innerHTML = "<span class='success'>Correct! Code digit unlocked.</span>";
+        document.getElementById("q" + q).classList.add("hidden");
+        progress++;
+        if (q < 5) {
+          document.getElementById("q" + (q+1)).classList.remove("hidden");
+        } else {
+          document.getElementById("final").classList.remove("hidden");
+        }
+      }
+    }
+
+    function checkCode() {
+      let input = document.getElementById("codeInput").value;
+      let feedback = document.getElementById("finalFeedback");
+      if (input === code) {
+        feedback.innerHTML = "<span class='success'>🎉 Congratulations! You escaped the lab!</span>";
+      } else {
+        feedback.innerHTML = "<span class='error'>❌ Wrong code! The door remains locked.</span>";
+      }
+    }
+  </script>
+</body>
+</html>
